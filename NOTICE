@@ -1,6 +1,6 @@
 This layout reuses work already installed on the author's machine:
 
-- Herdr's `main` layout and `sheet-side` / `sheet-pane` / `sheet-tabs` (Apache-2.0).
+- Herdr's `main` layout, `sheet-pane` / `sheet-tabs` (Apache-2.0), and `rex-side` (cloned from `sheet-side`).
 - Power Tools mods by stefanoginella/herdr-powertools (Apache-2.0): File Explorer, File Editor, Project Search, Git Panel, Git Diff, Editor Links.
 - Herdr's shipped Changes panel.
 - Merino light and dark themes, as used by Rex.

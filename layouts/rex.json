@@ -28,10 +28,11 @@
       "set": {
         "4": {
           "sheet": {
+            "gap": 4
+          },
+          "main-sheet": {
             "background": "chrome",
-            "corners": null,
-            "gap": 4,
-            "divider": null
+            "corners": null
           },
           "main": {
             "background": "chrome",
@@ -55,25 +56,16 @@
             }
           },
           "panel": {
-            "background": "background",
-            "corners": {
-              "radii": [
-                12,
-                12,
-                12,
-                12
-              ],
-              "outside": "chrome"
-            },
             "padding": 0
           }
         },
         "8": {
           "sheet": {
+            "gap": 8
+          },
+          "main-sheet": {
             "background": "chrome",
-            "corners": null,
-            "gap": 8,
-            "divider": null
+            "corners": null
           },
           "main": {
             "background": "chrome",
@@ -97,25 +89,16 @@
             }
           },
           "panel": {
-            "background": "background",
-            "corners": {
-              "radii": [
-                12,
-                12,
-                12,
-                12
-              ],
-              "outside": "chrome"
-            },
             "padding": 0
           }
         },
         "12": {
           "sheet": {
+            "gap": 12
+          },
+          "main-sheet": {
             "background": "chrome",
-            "corners": null,
-            "gap": 12,
-            "divider": null
+            "corners": null
           },
           "main": {
             "background": "chrome",
@@ -139,16 +122,6 @@
             }
           },
           "panel": {
-            "background": "background",
-            "corners": {
-              "radii": [
-                12,
-                12,
-                12,
-                12
-              ],
-              "outside": "chrome"
-            },
             "padding": 0
           }
         }
@@ -233,7 +206,7 @@
           },
           "window_drag": true,
           "content": {
-            "mod": "sheet-side",
+            "mod": "rex-side",
             "props": {
               "part": "top"
             }
@@ -257,7 +230,7 @@
               },
               "min": 90,
               "content": {
-                "mod": "sheet-side",
+                "mod": "rex-side",
                 "props": {
                   "part": "spaces"
                 }
@@ -271,7 +244,7 @@
               },
               "min": 90,
               "content": {
-                "mod": "sheet-side",
+                "mod": "rex-side",
                 "props": {
                   "part": "agents"
                 }
@@ -286,7 +259,7 @@
             "px": 32
           },
           "content": {
-            "mod": "sheet-side",
+            "mod": "rex-side",
             "props": {
               "part": "foot"
             }
@@ -324,12 +297,14 @@
               "children": []
             },
             {
-              "id": "sheet-lift",
+              "id": "sheet",
               "type": "row",
-              "shadow": "md",
+              "background": "chrome",
+              "gap": 8,
+              "divider": null,
               "children": [
                 {
-                  "id": "sheet",
+                  "id": "main-sheet",
                   "type": "row",
                   "background": "background",
                   "corners": {
@@ -371,86 +346,92 @@
                           }
                         }
                       }
-                    },
+                    }
+                  ]
+                },
+                {
+                  "id": "panel",
+                  "type": "column",
+                  "hidden": false,
+                  "size": {
+                    "px": 368
+                  },
+                  "min": 280,
+                  "max": 900,
+                  "background": "background",
+                  "corners": {
+                    "radii": [
+                      12,
+                      12,
+                      12,
+                      12
+                    ],
+                    "outside": "chrome"
+                  },
+                  "children": [
                     {
-                      "id": "panel",
-                      "type": "column",
-                      "hidden": false,
-                      "size": {
-                        "px": 368
-                      },
-                      "min": 280,
-                      "max": 900,
+                      "id": "panel-body",
+                      "type": "stack",
+                      "active": "files",
                       "children": [
                         {
-                          "id": "panel-body",
-                          "type": "stack",
-                          "active": "files",
-                          "children": [
-                            {
-                              "id": "files",
-                              "type": "block",
-                              "content": {
-                                "mod": "rex-files",
-                                "props": {
-                                  "bare": true
-                                }
-                              }
-                            },
-                            {
-                              "id": "changes",
-                              "type": "block",
-                              "content": {
-                                "mod": "rex-changes",
-                                "props": {
-                                  "bare": true
-                                }
-                              }
-                            },
-                            {
-                              "id": "edit",
-                              "type": "block",
-                              "content": {
-                                "mod": "rex-editor"
-                              }
-                            },
-                            {
-                              "id": "search",
-                              "type": "block",
-                              "content": {
-                                "mod": "rex-search",
-                                "props": {
-                                  "bare": true,
-                                  "back": {
-                                    "stack": "panel-body",
-                                    "child": "files"
-                                  }
-                                }
-                              }
-                            },
-                            {
-                              "id": "graph",
-                              "type": "block",
-                              "content": {
-                                "mod": "rex-graph",
-                                "props": {
-                                  "bare": true
-                                }
+                          "id": "files",
+                          "type": "block",
+                          "content": {
+                            "mod": "rex-files",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        },
+                        {
+                          "id": "changes",
+                          "type": "block",
+                          "content": {
+                            "mod": "rex-changes",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        },
+                        {
+                          "id": "edit",
+                          "type": "block",
+                          "content": {
+                            "mod": "rex-editor"
+                          }
+                        },
+                        {
+                          "id": "search",
+                          "type": "block",
+                          "content": {
+                            "mod": "rex-search",
+                            "props": {
+                              "bare": true,
+                              "back": {
+                                "stack": "panel-body",
+                                "child": "files"
                               }
                             }
-                          ]
+                          }
+                        },
+                        {
+                          "id": "graph",
+                          "type": "block",
+                          "content": {
+                            "mod": "rex-graph",
+                            "props": {
+                              "bare": true
+                            }
+                          }
                         }
-                      ],
-                      "padding": [
-                        1,
-                        0
                       ]
                     }
                   ],
-                  "divider": {
-                    "width": 1,
-                    "color": "border"
-                  }
+                  "padding": [
+                    1,
+                    0
+                  ]
                 }
               ]
             },
