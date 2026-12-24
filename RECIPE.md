@@ -6,15 +6,15 @@ Herdr's original left sidebar of Spaces and Agents, a rounded terminal sheet lik
 
 ## What you see
 
-The window has no system title bar. macOS traffic lights sit at `[12, 16]` on the chrome (`#ececec` in Merino light, `#131519` in Merino dark).
+The window has no system title bar. macOS traffic lights sit at `[12, 16]` on the chrome (`#ececec` in Merino light, `#21252b` in Merino dark).
 
-Left, 268 px: Herdr's original Spaces list above Agents, with the fold button on top and the machine menu at the bottom. Spaces keep their color or letter marks.
+Left, 268 px: Herdr's original Spaces list above Agents, with the fold button on top and the machine menu at the bottom. Spaces use Herdr's letter marks.
 
-The work area is a rounded sheet (`11` px, outside `chrome`) inset 8 px on the right and bottom. The 46 px tab bar's active tab joins the sheet. Each pane has a 32 px header with the folder and branch.
+The work area is a rounded sheet (`12` px, outside `chrome`) inset 8 px on the left, right and bottom. A parent `sheet-lift` carries the `md` shadow, because a shadow on the sheet itself turns the corner cut off. The 46 px tab bar's active tab joins the sheet. Each pane has a 32 px header with the folder and branch.
 
-Right, 368 px, shown by default: one of Files, Changes, Edit, Search or Graph, drawn bare. The tab bar's right side has those five icon buttons.
+Right, 368 px, shown by default: one of Search, Edit, Files, Changes or Graph, drawn bare. The tab bar's right side has those five icon buttons, in that order.
 
-The layout uses Merino light and dark, matching Rex's built-in theme. Terminal padding is `[12, 14]`.
+The layout uses Merino light, matching Rex's built-in theme. Dark follows Atom One Dark: terminal text `#abb2bf` on `#282c34`, chrome `#21252b`. Terminal padding is `[12, 14]`.
 
 ## How it behaves
 
@@ -38,7 +38,7 @@ The right stack `panel-body` holds:
 - `search`: `rex-search` (Power Tools Project Search), `bare`, back to Files
 - `graph`: `rex-graph` (Power Tools Git Panel), `bare`
 
-A zero-height `rex-search` copy with `keys: true` takes Cmd-Shift-F while Search is hidden. `rex-links` opens terminal file links in Edit. Diffs use `rex-diff`. Themes `merino-light` and `merino-dark` ship in `themes/`.
+A zero-height `rex-search` copy with `keys: true` takes Cmd-Shift-F while Search is hidden. `rex-links` opens terminal file links in Edit. Diffs use `rex-diff`. Themes `merino-light` and `merino-dark` ship in `themes/`. Dark terminal colors match Herdr's `atom-one-dark`.
 
 Files, Search, Graph and links write `rex-editor.open` and show the Edit panel instead of splitting an editor pane.
 
@@ -53,8 +53,9 @@ Files, Search, Graph and links write `rex-editor.open` and show the Edit panel i
 
 ## Done when
 
-- Switching to Rex shows original Spaces and Agents on the left.
-- The right panel shows Files, and the tab bar buttons switch Changes, Edit, Search and Graph.
+- Switching to Rex shows original Spaces and Agents on the left, with letter marks.
+- The terminal sheet is inset from the sidebar and lifted by an edge shadow.
+- The right panel shows Files, and the tab bar buttons read Search, Edit, Files, Changes, Graph.
 - Opening a file from Files or Search shows it in Edit.
 - `herdr-app check` passes for every `mods/rex-*` folder.
 - Cmd-Shift-L returns to the previous layout.

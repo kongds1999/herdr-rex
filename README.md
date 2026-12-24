@@ -1,6 +1,6 @@
 # Rex
 
-A Herdr layout that keeps the original Spaces and Agents sidebar, and puts Files, Changes, Edit, Search and Git Graph on the right. The window follows Rex: Merino colors, a rounded sheet, and a quiet chrome.
+A Herdr layout that keeps the original Spaces and Agents sidebar, and puts Search, Edit, Files, Changes and Git Graph on the right. Light follows Rex Merino; dark follows Atom One Dark. The work area is a rounded sheet lifted by an edge shadow.
 
 ![Rex](preview.png)
 

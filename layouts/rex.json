@@ -44,10 +44,10 @@
                 },
                 "corners": {
                   "radii": [
-                    11,
-                    11,
-                    11,
-                    11
+                    12,
+                    12,
+                    12,
+                    12
                   ],
                   "outside": "chrome"
                 }
@@ -58,10 +58,10 @@
             "background": "background",
             "corners": {
               "radii": [
-                11,
-                11,
-                11,
-                11
+                12,
+                12,
+                12,
+                12
               ],
               "outside": "chrome"
             },
@@ -86,10 +86,10 @@
                 },
                 "corners": {
                   "radii": [
-                    11,
-                    11,
-                    11,
-                    11
+                    12,
+                    12,
+                    12,
+                    12
                   ],
                   "outside": "chrome"
                 }
@@ -100,10 +100,10 @@
             "background": "background",
             "corners": {
               "radii": [
-                11,
-                11,
-                11,
-                11
+                12,
+                12,
+                12,
+                12
               ],
               "outside": "chrome"
             },
@@ -128,10 +128,10 @@
                 },
                 "corners": {
                   "radii": [
-                    11,
-                    11,
-                    11,
-                    11
+                    12,
+                    12,
+                    12,
+                    12
                   ],
                   "outside": "chrome"
                 }
@@ -142,10 +142,10 @@
             "background": "background",
             "corners": {
               "radii": [
-                11,
-                11,
-                11,
-                11
+                12,
+                12,
+                12,
+                12
               ],
               "outside": "chrome"
             },
@@ -174,7 +174,7 @@
       "kind": "choice",
       "label": "Space marks",
       "description": "How spaces are marked in the sidebar.",
-      "default": "color",
+      "default": "letter",
       "choices": [
         {
           "value": "color",
@@ -321,132 +321,138 @@
               "size": {
                 "px": 8
               },
-              "hidden": true,
               "children": []
             },
             {
-              "id": "sheet",
+              "id": "sheet-lift",
               "type": "row",
-              "background": "background",
-              "corners": {
-                "radii": [
-                  11,
-                  11,
-                  11,
-                  11
-                ],
-                "outside": "chrome"
-              },
+              "shadow": "md",
               "children": [
                 {
-                  "id": "main",
-                  "type": "block",
-                  "background": "border",
-                  "content": {
-                    "tab": "active",
-                    "pane": {
-                      "gap": 1,
-                      "background": "background",
-                      "border": {
-                        "width": 1,
-                        "color": "background"
-                      },
-                      "focus": {
-                        "width": 1,
-                        "color": "accent"
-                      },
-                      "focus_lone": false,
-                      "veil": 0.15,
-                      "lone": true,
-                      "header": {
-                        "content": {
-                          "mod": "sheet-pane"
-                        },
-                        "program_background": true,
-                        "height": 32
-                      }
-                    }
-                  }
-                },
-                {
-                  "id": "panel",
-                  "type": "column",
-                  "hidden": false,
-                  "size": {
-                    "px": 368
+                  "id": "sheet",
+                  "type": "row",
+                  "background": "background",
+                  "corners": {
+                    "radii": [
+                      12,
+                      12,
+                      12,
+                      12
+                    ],
+                    "outside": "chrome"
                   },
-                  "min": 280,
-                  "max": 900,
                   "children": [
                     {
-                      "id": "panel-body",
-                      "type": "stack",
-                      "active": "files",
-                      "children": [
-                        {
-                          "id": "files",
-                          "type": "block",
-                          "content": {
-                            "mod": "rex-files",
-                            "props": {
-                              "bare": true
-                            }
-                          }
-                        },
-                        {
-                          "id": "changes",
-                          "type": "block",
-                          "content": {
-                            "mod": "rex-changes",
-                            "props": {
-                              "bare": true
-                            }
-                          }
-                        },
-                        {
-                          "id": "edit",
-                          "type": "block",
-                          "content": {
-                            "mod": "rex-editor"
-                          }
-                        },
-                        {
-                          "id": "search",
-                          "type": "block",
-                          "content": {
-                            "mod": "rex-search",
-                            "props": {
-                              "bare": true,
-                              "back": {
-                                "stack": "panel-body",
-                                "child": "files"
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "id": "graph",
-                          "type": "block",
-                          "content": {
-                            "mod": "rex-graph",
-                            "props": {
-                              "bare": true
-                            }
+                      "id": "main",
+                      "type": "block",
+                      "background": "border",
+                      "content": {
+                        "tab": "active",
+                        "pane": {
+                          "gap": 1,
+                          "background": "background",
+                          "border": {
+                            "width": 1,
+                            "color": "background"
+                          },
+                          "focus": {
+                            "width": 1,
+                            "color": "accent"
+                          },
+                          "focus_lone": false,
+                          "veil": 0.15,
+                          "lone": true,
+                          "header": {
+                            "content": {
+                              "mod": "sheet-pane"
+                            },
+                            "program_background": true,
+                            "height": 32
                           }
                         }
+                      }
+                    },
+                    {
+                      "id": "panel",
+                      "type": "column",
+                      "hidden": false,
+                      "size": {
+                        "px": 368
+                      },
+                      "min": 280,
+                      "max": 900,
+                      "children": [
+                        {
+                          "id": "panel-body",
+                          "type": "stack",
+                          "active": "files",
+                          "children": [
+                            {
+                              "id": "files",
+                              "type": "block",
+                              "content": {
+                                "mod": "rex-files",
+                                "props": {
+                                  "bare": true
+                                }
+                              }
+                            },
+                            {
+                              "id": "changes",
+                              "type": "block",
+                              "content": {
+                                "mod": "rex-changes",
+                                "props": {
+                                  "bare": true
+                                }
+                              }
+                            },
+                            {
+                              "id": "edit",
+                              "type": "block",
+                              "content": {
+                                "mod": "rex-editor"
+                              }
+                            },
+                            {
+                              "id": "search",
+                              "type": "block",
+                              "content": {
+                                "mod": "rex-search",
+                                "props": {
+                                  "bare": true,
+                                  "back": {
+                                    "stack": "panel-body",
+                                    "child": "files"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "id": "graph",
+                              "type": "block",
+                              "content": {
+                                "mod": "rex-graph",
+                                "props": {
+                                  "bare": true
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "padding": [
+                        1,
+                        0
                       ]
                     }
                   ],
-                  "padding": [
-                    1,
-                    0
-                  ]
+                  "divider": {
+                    "width": 1,
+                    "color": "border"
+                  }
                 }
-              ],
-              "divider": {
-                "width": 1,
-                "color": "border"
-              }
+              ]
             },
             {
               "id": "sheet-right-margin",

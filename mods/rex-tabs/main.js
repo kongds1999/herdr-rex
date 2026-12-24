@@ -8,10 +8,10 @@ import { SIDEBAR, DEFAULT_SIDEBAR_WIDTH, expanded, findNode, railWidth, sidebarM
 const clean = (s) => (s ?? "").replace(/^[^\p{L}\p{N}\p{Ps}\p{Pi}]+/u, "").replace(/^\[ [!.] \] /, "").trim();
 const TAB_HEIGHT = 35;
 const TOOLS = [
+  { id: "search", label: "Search", icon: "mods/workspace-chrome/search.svg" },
+  { id: "edit", label: "Edit", icon: "mods/workspace-chrome/square-pen.svg" },
   { id: "files", label: "Files", icon: "mods/files/file.svg" },
   { id: "changes", label: "Changes", icon: "mods/changes/changes.svg" },
-  { id: "edit", label: "Edit", icon: "mods/workspace-chrome/square-pen.svg" },
-  { id: "search", label: "Search", icon: "mods/workspace-chrome/search.svg" },
   { id: "graph", label: "Graph", icon: "mods/rex-graph/graph.svg" },
 ];
 
@@ -246,10 +246,9 @@ export default class Tabs extends View {
     const root = layout(), sidebar = findNode(root, SIDEBAR.id), w = window();
     rememberWidth(root, sidebar);
     this.syncSidebar(sidebar);
-    // With the sidebar gone the sheet would touch the window's edge: give it the same margin as on the right.
+    // Keep a gap between the sidebar and the raised sheet so the edge shadow can show.
     const leftMargin = findNode(root, "sheet-left-margin");
-    if (leftMargin && Boolean(leftMargin.hidden) === Boolean(sidebar?.hidden))
-      run(sidebar?.hidden ? "layout.show" : "layout.hide", { id: "sheet-left-margin" });
+    if (leftMargin?.hidden) run("layout.show", { id: "sheet-left-margin" });
     // Old saved rails and a dragged-narrow sidebar can be smaller than the window buttons.
     const lightsPadding = w?.platform === "macos" && w.titlebar === "none" && !w.fullscreen && root?.traffic_lights
       ? Math.max(0, (root.traffic_lights[0] + 64) / settings().zoom - (sidebar?.hidden ? 0 : sidebar?.size?.px ?? 0))
@@ -265,7 +264,8 @@ export default class Tabs extends View {
     const captions = w?.buttons ? 3 * (windows ? 28 : 22) + 2 * 8 + 16 : 0;
     const restore = sidebar?.hidden ? 28 : 0;
     const compact = rowWidth - Math.max(11, lightsPadding) - 12 - captions - restore - 28 < 90;
-    const left = Math.max(compact ? 4 : 11, lightsPadding);
+    const sheetInset = sidebar?.hidden ? 0 : 8;
+    const left = Math.max(compact ? 4 : 11, lightsPadding) + sheetInset;
     const right = compact ? 4 : 12;
     const captionWidth = w?.buttons && compact ? 3 * 20 + 2 * 4 : captions;
     const tabRoom = rowWidth - left - right - restore - captionWidth - 28;
