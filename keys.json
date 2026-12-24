@@ -1,0 +1,64 @@
+{
+  "layout:rex": {
+    "cmd-shift-e": "rex-tabs.toggle-edit",
+    "cmd-shift-f": "rex-search.toggle",
+    "ctrl-cmd-g": "rex-tabs.toggle-graph",
+    "cmd-shift-g": "rex-tabs.toggle-changes"
+  },
+  "mod:rex-editor": {
+    "cmd-s": "rex-editor.save",
+    "ctrl-w": "rex-editor.close",
+    "cmd-w": "rex-editor.close",
+    "cmd-f": "rex-editor.find",
+    "cmd-alt-f": "rex-editor.replace",
+    "cmd-g": "rex-editor.find-next",
+    "cmd-shift-g": "rex-editor.find-prev",
+    "escape": "rex-editor.escape",
+    "cmd-shift-v": "rex-editor.preview",
+    "ctrl-shift-v": "rex-editor.preview",
+    "cmd-b": "rex-editor.bold",
+    "cmd-i": "rex-editor.italic",
+    "cmd-e": "rex-editor.code",
+    "cmd-k": "rex-editor.link",
+    "cmd-shift-x": "rex-editor.strike",
+    "cmd-shift-8": "rex-editor.bullets",
+    "cmd-shift-7": "rex-editor.numbers",
+    "cmd-shift-9": "rex-editor.tasks",
+    "cmd-/": "rex-editor.comment",
+    "alt-up": "rex-editor.line-up",
+    "alt-down": "rex-editor.line-down",
+    "cmd-shift-d": "rex-editor.duplicate",
+    "cmd-d": "rex-editor.next-same",
+    "alt-f3": "rex-editor.next-change",
+    "alt-shift-f3": "rex-editor.prev-change",
+    "cmd-\\": "rex-editor.split-right",
+    "cmd-alt-\\": "rex-editor.other-side",
+    "cmd-shift-f": "rex-editor.search-project"
+  },
+  "mod:rex-editor > Input": {
+    "cmd-f": "rex-editor.find",
+    "cmd-shift-f": "rex-editor.search-project",
+    "ctrl-w": "rex-editor.close",
+    "cmd-w": "rex-editor.close",
+    "cmd-shift-v": "rex-editor.preview",
+    "cmd-\\": "rex-editor.split-right",
+    "cmd-alt-\\": "rex-editor.other-side",
+    "ctrl-shift-v": "rex-editor.preview"
+  },
+  "mod:rex-files": {
+    "cmd-alt-c": "rex-files.copy-path",
+    "cmd-alt-shift-c": "rex-files.copy-relative-path",
+    "cmd-backspace": "rex-files.delete",
+    "cmd-z": "rex-files.undo"
+  },
+  "mod:rex-search": {
+    "alt-up": "rex-search.older",
+    "alt-down": "rex-search.newer"
+  },
+  "mod:rex-search > Input": {
+    "cmd-shift-f": "rex-search.toggle",
+    "down": "rex-search.list",
+    "tab": "rex-search.tab",
+    "shift-tab": "rex-search.back-tab"
+  }
+}
