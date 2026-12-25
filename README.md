@@ -1,6 +1,6 @@
 # Rex
 
-A Herdr layout that keeps the original Spaces and Agents sidebar, and puts Search, Edit, Files, Changes and Git Graph on the right. Light follows Rex Merino; dark follows Atom One Dark. Left and right share the same chrome desk, and the terminal sheet and expanded right panel sit as rounded floating cards above it.
+Herdr's native layout, with Search, Edit, Files, Changes and Git Graph on the right. Dark follows Atom One Dark. Light stays on Herdr's own theme.
 
 ![Rex](preview.png)
 
